@@ -70,7 +70,7 @@ Agentic-AI-Resume-Evaluator/
 └── README.md
 ```
 
-The original notebooks and earlier source archive are retained in the repository for reference. The current application entry point is `app.py` at the repository root. The current workflow follows the updated notebook's 50/30/20 scoring weights and 75+/50+ review thresholds.
+The current application entry point is `app.py` at the repository root. The workflow uses 50/30/20 scoring weights and 75+/50+ review thresholds.
 
 ## Author
 **Kurva Shashanth Kumar** — [GitHub](https://github.com/kurvashashanth)
