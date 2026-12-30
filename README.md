@@ -1,211 +1,59 @@
- # 🤖 AI-Powered Resume Screening & Candidate Selection System
+# AI-Powered Resume Screening System
 
-### An Agentic AI Project using Python, LangGraph, Groq LLM and Streamlit
+An educational Agentic AI application adapted from the author's LangGraph/Groq notebook. It evaluates job-related resume evidence with three parallel agents, then calculates a weighted score and routes to a review-support agent.
 
-## 📌 Project Overview
+## Features
+- PDF/TXT input, or synthetic sample candidates
+- Skills (50%), experience/projects (30%), education (20%)
+- Weighted score, conditional review workflow, evidence, gaps, suggested next steps
+- Download evaluation CSV
+- Streamlit web interface
 
-The **AI-Powered Resume Screening and Candidate Selection System** is an Agentic AI application designed to analyze candidate resumes against predefined job requirements.
-
-The system uses multiple specialized AI agents that work in parallel to evaluate technical skills, practical experience and educational qualifications. LangGraph coordinates the workflow, combines assessment scores and routes candidates into appropriate human-review categories.
-
-The application supports PDF resume uploads, evidence-based evaluation, candidate comparison and CSV report downloads.
-
-## 🎯 Project Objectives
-
-- Automate the initial resume analysis process.
-- Evaluate technical skills and practical experience.
-- Analyze educational qualifications.
-- Identify relevant evidence from candidate resumes.
-- Generate structured candidate assessment results.
-- Compare multiple candidates.
-- Support recruiters with data-driven insights.
-
-## 🧠 Agentic AI Architecture
-
-The system uses three specialized agents operating in parallel.
-
-### 1. Technical Skills Agent
-Evaluates candidates against required technical skills:
-- SQL
-- Python
-- Excel
-- Power BI
-
-### 2. Experience Agent
-Analyzes practical experience and project-related evidence:
-- Data cleaning
-- Data analysis
-- Dashboard development
-- Reporting
-
-### 3. Education Agent
-Evaluates relevant educational qualifications:
-- Computer Science
-- Statistics
-- Mathematics
-- Data Science
-- Information Technology
-
-### 4. Scoring Agent
-
-Combines the three assessment scores using weighted scoring.
-
-| Evaluation | Weight |
-|---|---:|
-| Technical Skills | 50% |
-| Experience | 35% |
-| Education | 15% |
-
-### 5. Conditional Routing
-
-Based on the overall score, candidates are directed to one of three review categories:
-
-| Overall Score | Review Category |
-|---|---|
-| 80–100 | Shortlist for human review |
-| 50–79 | Further review required |
-| Below 50 | Low-match review |
-
-All recommendations require human verification.
-
-## ⚙️ Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Core programming |
-| LangGraph | Agent orchestration and workflows |
-| Groq LLM | Language model integration |
-| Pydantic | Structured output validation |
-| Streamlit | Interactive web application |
-| Pandas | Data processing and comparison |
-| Matplotlib | Score visualization |
-| PyPDF | PDF resume text extraction |
-| Google Colab | Development and experimentation |
-
-## 🔄 Workflow
-
-1. Upload one or multiple PDF resumes.
-2. Extract text from uploaded resumes.
-3. Execute Technical, Experience and Education agents in parallel.
-4. Generate structured assessments using Pydantic.
-5. Combine scores through the scoring agent.
-6. Apply conditional routing.
-7. Display evidence and candidate results.
-8. Compare candidates using an interactive dashboard.
-9. Export screening results as a CSV file.
-
-## 📊 Application Features
-
-- Multiple PDF resume uploads.
-- Parallel multi-agent evaluation.
-- Evidence-based assessment.
-- Structured AI-generated results.
-- Weighted candidate scoring.
-- Conditional review routing.
-- Candidate comparison dashboard.
-- Agent-wise score visualization.
-- CSV export functionality.
-
-## 📁 Project Structure
-
-```text
-Agentic-AI-Resume-Evaluator/
-│
-├── notebooks/
-│   └── Agentic_AI_Resume_Evaluator.ipynb
-│
-├── core.py
-├── app.py
-├── requirements.txt
-├── .gitignore
-├── README.md
-│
-├── architecture/
-├── screenshots/
-└── documentation/
-```
-
-## 🚀 Installation and Execution
-
-### Step 1: Clone the repository
-
+## Local setup
+Use Python 3.11 or 3.12. In the project directory:
 ```bash
-git clone https://github.com/kurvashashanth/Agentic-AI-Resume-Evaluator.git
-
-cd Agentic-AI-Resume-Evaluator
-```
-
-### Step 2: Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Step 3: Configure Groq API Key
-
-Create an API key through the Groq developer platform.
-
-Set it as an environment variable.
-
-**Windows PowerShell:**
-
-```powershell
-$env:GROQ_API_KEY="your_groq_api_key"
-```
-
-Never upload your actual API key to GitHub.
-
-### Step 4: Run the application
-
-```bash
+python -m pip install -r requirements.txt
 streamlit run app.py
 ```
+Create `.streamlit/secrets.toml` locally (never commit it):
+```toml
+GROQ_API_KEY = "your-key"
+```
+Alternatively set the environment variable GROQ_API_KEY. Obtain your own key from https://console.groq.com/keys. The default model is openai/gpt-oss-120b, matching the notebook; you can set GROQ_MODEL to a compatible Groq model if needed.
 
-The application will open in your browser.
+## Deploy on Streamlit Community Cloud
+1. Commit the contents of this folder to your GitHub repository (not its secrets file).
+2. Go to https://share.streamlit.io/ and sign in.
+3. Create an app from the repo, select the branch and main file path app.py (or its subfolder path).
+4. In Advanced settings > Secrets add GROQ_API_KEY as TOML as above.
+5. Deploy, then share the generated streamlit.app URL.
 
-## 📈 Expected Output
+The hosted application does not require your local computer or Colab notebook to keep running. Hosting availability and provider quotas may vary.
 
-The application provides:
+## Architecture
+Parse/redact → three parallel agents → weighted score → conditional review agent → display/export.
+No user login, persistent database, training step, or stored model file is required. Credentials stay in server-side configuration. The application is a prototype, not an automated hiring decision system. Verify all outputs for accuracy and fairness. Do not upload real candidate data without authorization and consent. Redaction is incomplete, scanned PDFs are unsupported, and processing sends text to Groq. For production, add authentication, access controls, data handling policy and human oversight. No secret is included in the repository.
 
-- Technical assessment score.
-- Experience assessment score.
-- Education assessment score.
-- Overall weighted score.
-- Evidence quotations.
-- Missing criteria.
-- Human-review recommendation.
-- Candidate comparison table.
-- Downloadable CSV report.
+## Tests
+```bash
+python -m unittest discover -s tests
+```
 
-## ⚠️ Limitations and Responsible Use
+## Repository layout
+```text
+Agentic-AI-Resume-Evaluator/
+├── app.py                  # Streamlit interface
+├── screening.py            # LangGraph agents and scoring
+├── requirements.txt        # Python dependencies
+├── .streamlit/config.toml  # App theme and upload limit
+├── .gitignore              # Excludes API secrets and generated files
+├── tests/test_screening.py # Unit and mocked workflow tests
+└── README.md
+```
 
-- The current configuration is designed for a Junior Data Analyst demonstration role.
-- Scanned image-only PDFs may require OCR for text extraction.
-- AI-generated assessments may contain errors.
-- Evidence quotations and scores must be verified by a human recruiter.
-- The scoring weights and thresholds are illustrative and are not validated hiring predictors.
-- The system must not automatically reject candidates or make final hiring decisions.
-- Protected or sensitive personal characteristics must not be used in candidate evaluation.
+The original notebooks and earlier source archive are retained in the repository for reference. The current application entry point is `app.py` at the repository root. The current workflow follows the updated notebook's 50/30/20 scoring weights and 75+/50+ review thresholds.
 
-## 🔮 Future Enhancements
+## Author
+**Kurva Shashanth Kumar** — [GitHub](https://github.com/kurvashashanth)
 
-- Support multiple job descriptions.
-- Add OCR for scanned resumes.
-- Improve resume parsing and skill matching.
-- Add recruiter authentication.
-- Introduce explainable AI reporting.
-- Deploy the application to a cloud platform.
-
-## 👨‍💻 Author
-
-**Kurva Shashanth Kumar**
-
-
-- GitHub: [kurvashashanth](https://github.com/kurvashashanth)
-- LinkedIn: [Connect with me](https://www.linkedin.com/in/kurva-shashanth-kumar-7155973b0/)
-
----
-
-### ⭐ If you find this project interesting, consider giving the repository a star!
-
-*Developed as an Agentic AI course project using Python, LangGraph, Groq LLM and Streamlit.*
+Developed as an Agentic AI portfolio project using Python, LangGraph, Groq and Streamlit.
