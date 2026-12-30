@@ -2,6 +2,24 @@
 
 An educational Agentic AI application adapted from the author's LangGraph/Groq notebook. It evaluates job-related resume evidence with three parallel agents, then calculates a weighted score and routes to a review-support agent.
 
+## Live demo
+
+[Open the deployed Streamlit application](https://kurvashashanth-agentic-ai-resume-evaluator-app-v5s1yp.streamlit.app/)
+
+## Application screenshots
+
+### Overview and agent workflow
+
+![Overview showing the three parallel agents and conditional workflow](screenshots/overview.jpg)
+
+### Resume screening and file upload
+
+![Resume screening form with job description input and PDF or TXT upload](screenshots/screening.jpg)
+
+### Scoring methodology
+
+![Weighted evaluation methodology and review thresholds](screenshots/methodology.jpg)
+
 ## Features
 - PDF/TXT input, or synthetic sample candidates
 - Skills (50%), experience/projects (30%), education (20%)
@@ -47,6 +65,7 @@ Agentic-AI-Resume-Evaluator/
 ├── requirements.txt        # Python dependencies
 ├── .streamlit/config.toml  # App theme and upload limit
 ├── .gitignore              # Excludes API secrets and generated files
+├── screenshots/           # Screenshots of the deployed application
 ├── tests/test_screening.py # Unit and mocked workflow tests
 └── README.md
 ```
